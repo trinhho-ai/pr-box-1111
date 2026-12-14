@@ -80,7 +80,7 @@
   <section class="pm-grid">
     <div class="pm-card"><h2>Tổng view theo tháng</h2><p class="pm-note">Tổng view gồm cả view ads. Đường đứt là trung bình các tháng.</p><div class="pm-chart" id="c_views"></div></div>
     <div class="pm-card"><h2>Số KOL theo tháng: Inhouse và Agency</h2>
-      <div class="pm-legend"><span><i style="background:var(--c0)"></i>Inhouse</span><span><i style="background:var(--c1)"></i>Agency</span><span><i style="background:var(--chart-muted)"></i>Chưa tách</span></div>
+      <div class="pm-legend"><span><i style="background:var(--c0)"></i>Inhouse</span><span><i style="background:var(--c1)"></i>Agency</span></div>
       <div class="pm-chart" id="c_kols"></div></div>
     <div class="pm-card"><h2>Trung bình view mỗi KOL</h2><p class="pm-note">View organic chia số KOL của tháng (cột TB View trên sheet). Cho biết chất lượng từng creator, không phụ thuộc số lượng hay ads.</p><div class="pm-chart" id="c_avg"></div></div>
     <div class="pm-card"><h2>Tỷ lệ tương tác (ENG ÷ View)</h2><p class="pm-note">Tháng có số ENG nghi nhập sai được đánh dấu đỏ.</p><div class="pm-chart" id="c_er"></div></div>
@@ -133,8 +133,8 @@
       <li>TB view/KOL = view organic ÷ số KOL, lấy từ cột "TB View" trên sheet. T7, T8 ghi theo nghìn (29,24 = 29.240) nên được nhân 1.000. T1–T6 không có TB View nên dùng View ÷ Total. View organic = TB view × số KOL; view ads = View − organic.</li>
       <li>Tỉ lệ Inhouse/Agency tính lại từ số lượng; cột % trên sheet có chỗ vượt 100% (ví dụ T4 Agency 125,35%).</li>
       <li>Tỷ lệ phản hồi = số KOL air ÷ số KOL đã liên hệ. T11: số liên hệ là số ID khác nhau trong tab LIST KOL (file PR BOX 11.11), ID trùng chỉ tính một lần.</li>
-      <li>T11 chưa có số Inhouse/Agency.</li>
-      <li>T12 lấy từ tab "LIST KOL 12.12" và "Report ads PR Box" (file PR Box 12.12), số đến ngày 14/12; T12 chưa có số liên hệ và Inhouse/Agency.</li>
+      <li>T11 và T12: 100% KOL là Inhouse.</li>
+      <li>T12 lấy từ tab "LIST KOL 12.12" và "Report ads PR Box" (file PR Box 12.12), số đến ngày 14/12; T12 chưa có số liên hệ.</li>
       <li>View ads T11 = tổng "Lượt xem video" của các nhóm quảng cáo ở tab REPORT ADS. View organic T11 = tổng view TikTok của các video KOL trừ view ads, vì view ads cũng được TikTok tính vào lượt xem của video.</li>
     </ul>
   </details>
@@ -267,12 +267,12 @@
     if (t11.kols_live && !rows.some((r) => r.m === 11)) {
       const adsV = ads.reduce((a, x) => a + (x.views || 0), 0);
       const organic = ads.length ? Math.max(0, t11.views - adsV) : t11.views;
-      rows.push({ month: 'T11', m: 11, inhouse: null, agency: null, total: t11.kols_live, views: t11.views, eng: t11.eng, contacts: contacts || null, response: contacts ? t11.kols_live / contacts : null, organic, avg: t11.kols_live ? organic / t11.kols_live : null, spend: sumAds(ads, 'spend'), ads_views: sumAds(ads, 'views') });
+      rows.push({ month: 'T11', m: 11, inhouse: t11.kols_live, agency: 0, total: t11.kols_live, views: t11.views, eng: t11.eng, contacts: contacts || null, response: contacts ? t11.kols_live / contacts : null, organic, avg: t11.kols_live ? organic / t11.kols_live : null, spend: sumAds(ads, 'spend'), ads_views: sumAds(ads, 'views') });
     }
     if (t12.kols_live && !rows.some((r) => r.m === 12)) {
       const adsV = sumAds(ads12, 'views');
       const organic = Math.max(0, t12.views - adsV);
-      rows.push({ month: 'T12', m: 12, inhouse: null, agency: null, total: t12.kols_live, views: t12.views, eng: t12.eng, contacts: null, response: null, organic, avg: t12.kols_live ? organic / t12.kols_live : null, spend: sumAds(ads12, 'spend'), ads_views: adsV });
+      rows.push({ month: 'T12', m: 12, inhouse: t12.kols_live, agency: 0, total: t12.kols_live, views: t12.views, eng: t12.eng, contacts: null, response: null, organic, avg: t12.kols_live ? organic / t12.kols_live : null, spend: sumAds(ads12, 'spend'), ads_views: adsV });
     }
     rows.sort((a, b) => a.m - b.m);
     const chg = (a, b) => (a != null && b ? a / b - 1 : null);
