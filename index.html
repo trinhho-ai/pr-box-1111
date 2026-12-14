@@ -72,14 +72,15 @@
     <div class="pm-tile"><span class="pm-label">Số KOL air</span><span class="pm-big" data-t="total">—</span><span class="pm-sub"><b data-t="tchg">—</b> KOL so với tháng trước</span></div>
     <div class="pm-tile"><span class="pm-label">TB view / KOL</span><span class="pm-big" data-t="avg">—</span><span class="pm-sub"><b data-t="achg_c">—</b> so với tháng trước</span></div>
     <div class="pm-tile"><span class="pm-label">Tỷ lệ phản hồi khi liên hệ</span><span class="pm-big" data-t="resp">—</span><span class="pm-sub"><b data-t="rchg">—</b> điểm % · <span data-t="contacts">—</span> lượt liên hệ</span></div>
-    <div class="pm-tile"><span class="pm-label">View organic · T11</span><span class="pm-big" data-t="s_org">—</span><span class="pm-sub"><b data-t="s_orgchg">—</b> so với organic T10 (<span data-t="s_org10">—</span>)</span></div>
-    <div class="pm-tile"><span class="pm-label">View ads · T11</span><span class="pm-big" data-t="s_ads">—</span><span class="pm-sub"><b data-t="s_share">—</b> tổng view · chi <span data-t="s_spend">—</span> · T10: <span data-t="s_ads10">—</span></span></div>
+    <div class="pm-tile"><span class="pm-label">View organic · <span data-t="month">—</span></span><span class="pm-big" data-t="s_org">—</span><span class="pm-sub"><b data-t="s_orgchg">—</b> so với organic <span data-t="prev">—</span> (<span data-t="s_org10">—</span>)</span></div>
+    <div class="pm-tile"><span class="pm-label">View ads · <span data-t="month">—</span></span><span class="pm-big" data-t="s_ads">—</span><span class="pm-sub"><b data-t="s_share">—</b> tổng view · chi <span data-t="s_spend">—</span> · <span data-t="prev">—</span>: <span data-t="s_ads10">—</span></span></div>
+    <div class="pm-tile"><span class="pm-label">Chi phí / view ads · <span data-t="month">—</span></span><span class="pm-big" data-t="s_cpv">—</span><span class="pm-sub"><b data-t="s_cpvchg">—</b> so với <span data-t="prev">—</span> (<span data-t="s_cpv10">—</span>)</span></div>
   </section>
 
   <section class="pm-grid">
     <div class="pm-card"><h2>Tổng view theo tháng</h2><p class="pm-note">Tổng view gồm cả view ads. Đường đứt là trung bình các tháng.</p><div class="pm-chart" id="c_views"></div></div>
     <div class="pm-card"><h2>Số KOL theo tháng: Inhouse và Agency</h2>
-      <div class="pm-legend"><span><i style="background:var(--c0)"></i>Inhouse</span><span><i style="background:var(--c1)"></i>Agency</span><span><i style="background:var(--chart-muted)"></i>T11 (chưa tách)</span></div>
+      <div class="pm-legend"><span><i style="background:var(--c0)"></i>Inhouse</span><span><i style="background:var(--c1)"></i>Agency</span><span><i style="background:var(--chart-muted)"></i>Chưa tách</span></div>
       <div class="pm-chart" id="c_kols"></div></div>
     <div class="pm-card"><h2>Trung bình view mỗi KOL</h2><p class="pm-note">View organic chia số KOL của tháng (cột TB View trên sheet). Cho biết chất lượng từng creator, không phụ thuộc số lượng hay ads.</p><div class="pm-chart" id="c_avg"></div></div>
     <div class="pm-card"><h2>Tỷ lệ tương tác (ENG ÷ View)</h2><p class="pm-note">Tháng có số ENG nghi nhập sai được đánh dấu đỏ.</p><div class="pm-chart" id="c_er"></div></div>
@@ -95,19 +96,28 @@
   </section>
 
   <section class="pm-card">
-    <h2>Video KOL đã air · T11</h2>
+    <h2>Video KOL đã air · T12</h2>
+    <p class="pm-note">Xếp theo view mới nhất, từ tab "LIST KOL 12.12". ENG = like + comment + share + lưu.</p>
+    <div class="pm-tablebox pm-vbox"><table class="pm-table pm-vtable"><thead><tr>
+      <th>KOL</th><th class="n">View</th><th class="n">ENG</th><th class="n">View ads</th><th class="n">Spend ads</th><th class="n">Đ/view ads</th><th>Link</th>
+    </tr></thead><tbody id="tb_videos12"></tbody></table></div>
+  </section>
+
+  <details class="pm-card">
+    <summary>Video KOL đã air · T11</summary>
     <p class="pm-note">Xếp theo view. Engagement = like + comment + share + lưu. Caption lấy từ cột CAPTION trong sheet "KOL 11.11".</p>
     <div class="pm-tablebox pm-vbox"><table class="pm-table pm-vtable"><thead><tr>
       <th>KOL</th><th class="n">View</th><th class="n">Engagement</th><th>Caption</th><th>Link</th>
     </tr></thead><tbody id="tb_videos"></tbody></table></div>
-  </section>
+  </details>
 
   <section class="pm-card">
-    <h2>Nhận xét T11</h2>
+    <h2>Nhận xét <span data-t="month">—</span></h2>
     <ul class="pm-bul">
-      <li><b data-t="views">—</b> view (<b data-t="vchg_c">—</b>), nhưng <b data-t="s_share">—</b> đến từ ads; organic chỉ <b data-t="s_orgchg">—</b> so với T10.</li>
-      <li>Nhiều KOL hơn (<b data-t="total">—</b>) nhưng TB organic / KOL <b data-t="achg_c">—</b>; phản hồi chỉ <b data-t="resp">—</b>.</li>
-      <li>Tiếp theo: giữ nhóm top (dẫn đầu <b data-t="n_top">—</b>), lọc creator view thấp, xem lại list liên hệ.</li>
+      <li><b data-t="views">—</b> view (<b data-t="vchg_c">—</b> so với <span data-t="prev">—</span>), trong đó <b data-t="s_share">—</b> đến từ ads; view organic <b data-t="s_orgchg">—</b>.</li>
+      <li><b data-t="total">—</b> KOL air (<b data-t="tchg">—</b> KOL); TB organic / KOL <b data-t="achg_c">—</b>.</li>
+      <li>Ads: chi <b data-t="s_spend">—</b>, mỗi view ads <b data-t="s_cpv">—</b> (<b data-t="s_cpvchg">—</b> so với <span data-t="prev">—</span>).</li>
+      <li>Video cao nhất: <b data-t="n_top">—</b> (<b data-t="n_topv">—</b> view).</li>
     </ul>
   </section>
 
@@ -124,6 +134,7 @@
       <li>Tỉ lệ Inhouse/Agency tính lại từ số lượng; cột % trên sheet có chỗ vượt 100% (ví dụ T4 Agency 125,35%).</li>
       <li>Tỷ lệ phản hồi = số KOL air ÷ số KOL đã liên hệ. T11: số liên hệ là số ID khác nhau trong tab LIST KOL (file PR BOX 11.11), ID trùng chỉ tính một lần.</li>
       <li>T11 chưa có số Inhouse/Agency.</li>
+      <li>T12 lấy từ tab "LIST KOL 12.12" và "Report ads PR Box" (file PR Box 12.12), số đến ngày 14/12; T12 chưa có số liên hệ và Inhouse/Agency.</li>
       <li>View ads T11 = tổng "Lượt xem video" của các nhóm quảng cáo ở tab REPORT ADS. View organic T11 = tổng view TikTok của các video KOL trừ view ads, vì view ads cũng được TikTok tính vào lượt xem của video.</li>
     </ul>
   </details>
@@ -186,13 +197,13 @@
     return { note: String(data[iNote] || '').split('\n'), org, ads: plus == null ? null : org != null && plus >= org ? plus - org : plus };
   })();
 
-  // ---- T11 KOL ----
-  const t11kol = (() => {
-    const vals = values(raw.t11_kol);
+  // ---- KOL (T11, T12) ----
+  const parseKol = (src, mo) => {
+    const vals = values(src);
     const keyOf = (h) => {
       const t = String(h || '').replace(/\s+/g, ' ').trim().toUpperCase();
-      let m = t.match(/^VIEW \((\d+)\/11\)$/); if (m) return 'view_' + m[1];
-      m = t.match(/^ENGAGEMENT \((\d+)\/11\)$/); if (m) return 'eng_' + m[1];
+      let m = t.match(new RegExp('^VIEW \\((\\d+)\\/' + mo + '\\)$')); if (m) return 'view_' + m[1];
+      m = t.match(new RegExp('^ENG(AGEMENT)? \\((\\d+)\\/' + mo + '\\)$')); if (m) return 'eng_' + m[2];
       return { 'NAME': 'name', 'STT': 'stt', 'LINK AIR': 'link', 'CAPTION': 'caption' }[t] || null;
     };
     const keys = (vals[0] || []).map(keyOf);
@@ -204,14 +215,18 @@
       rows.push(o);
     }
     return rows;
-  })();
-  const days = [...new Set(t11kol.flatMap((r) => Object.keys(r)).filter((k) => /^view_\d+$/.test(k)).map((k) => Number(k.slice(5))))].sort((a, b) => a - b);
-  const t11rank = t11kol.map((r) => {
-    let views = null, eng = null, day = null;
-    for (const d of days) { if (r['view_' + d] != null) { views = r['view_' + d]; day = d; } if (r['eng_' + d] != null) eng = r['eng_' + d]; }
-    return { name: r.name, views, eng, day, caption: r.caption || null, link: r.link || null };
-  }).filter((r) => r.views != null).sort((a, b) => b.views - a.views);
-  const t11 = { kols_live: t11rank.length, views: t11rank.reduce((a, r) => a + r.views, 0), eng: t11rank.reduce((a, r) => a + (r.eng || 0), 0) };
+  };
+  const rankOf = (kol) => {
+    const days = [...new Set(kol.flatMap((r) => Object.keys(r)).filter((k) => /^view_\d+$/.test(k)).map((k) => Number(k.slice(5))))].sort((a, b) => a - b);
+    return kol.map((r) => {
+      let views = null, eng = null, day = null;
+      for (const d of days) { if (r['view_' + d] != null) { views = r['view_' + d]; day = d; } if (r['eng_' + d] != null) eng = r['eng_' + d]; }
+      return { name: r.name, views, eng, day, caption: r.caption || null, link: r.link || null };
+    }).filter((r) => r.views != null).sort((a, b) => b.views - a.views);
+  };
+  const sumOf = (rank) => ({ kols_live: rank.length, views: rank.reduce((a, r) => a + r.views, 0), eng: rank.reduce((a, r) => a + (r.eng || 0), 0) });
+  const t11rank = rankOf(parseKol(raw.t11_kol, 11)), t11 = sumOf(t11rank);
+  const t12rank = raw.t12_kol ? rankOf(parseKol(raw.t12_kol, 12)) : [], t12 = sumOf(t12rank);
 
   // ---- contacts & ads ----
   const contacts = (() => {
@@ -225,8 +240,8 @@
     }
     return seen.size;
   })();
-  const ads = (() => {
-    const vals = values(raw.ads_t11);
+  const parseAds = (src) => {
+    const vals = values(src);
     const hi = vals.findIndex((r) => r && /nhóm quảng cáo/i.test(String(r[0] || '')));
     if (hi < 0) return [];
     const head = vals[hi].map((h) => String(h || '').replace(/\s+/g, ' ').trim().toLowerCase());
@@ -238,7 +253,9 @@
       rows.push({ name, spend: iS < 0 ? null : n0(r[iS]), views: iV < 0 ? null : n0(r[iV]) });
     }
     return rows;
-  })();
+  };
+  const ads = parseAds(raw.ads_t11), ads12 = raw.ads_t12 ? parseAds(raw.ads_t12) : [];
+  const sumAds = (a, k) => a.reduce((s, x) => s + (x[k] || 0), 0);
 
   // ---- months ----
   const months = (() => {
@@ -250,24 +267,30 @@
     if (t11.kols_live && !rows.some((r) => r.m === 11)) {
       const adsV = ads.reduce((a, x) => a + (x.views || 0), 0);
       const organic = ads.length ? Math.max(0, t11.views - adsV) : t11.views;
-      rows.push({ month: 'T11', m: 11, inhouse: null, agency: null, total: t11.kols_live, views: t11.views, eng: t11.eng, contacts: contacts || null, response: contacts ? t11.kols_live / contacts : null, organic, avg: t11.kols_live ? organic / t11.kols_live : null });
+      rows.push({ month: 'T11', m: 11, inhouse: null, agency: null, total: t11.kols_live, views: t11.views, eng: t11.eng, contacts: contacts || null, response: contacts ? t11.kols_live / contacts : null, organic, avg: t11.kols_live ? organic / t11.kols_live : null, spend: sumAds(ads, 'spend'), ads_views: sumAds(ads, 'views') });
+    }
+    if (t12.kols_live && !rows.some((r) => r.m === 12)) {
+      const adsV = sumAds(ads12, 'views');
+      const organic = Math.max(0, t12.views - adsV);
+      rows.push({ month: 'T12', m: 12, inhouse: null, agency: null, total: t12.kols_live, views: t12.views, eng: t12.eng, contacts: null, response: null, organic, avg: t12.kols_live ? organic / t12.kols_live : null, spend: sumAds(ads12, 'spend'), ads_views: adsV });
     }
     rows.sort((a, b) => a.m - b.m);
     const chg = (a, b) => (a != null && b ? a / b - 1 : null);
     return rows.map((r, i) => {
       const p = rows[i - 1];
       return { month: r.month, m: r.m, inhouse: r.inhouse, agency: r.agency, total: r.total, views: r.views, eng: r.eng, contacts: r.contacts, response: r.response,
-        organic: r.organic, avg_view: r.avg, er: r.views && r.eng != null ? r.eng / r.views : null,
+        organic: r.organic, avg_view: r.avg, spend: r.spend ?? null, ads_views: r.ads_views ?? (r.organic != null ? Math.max(0, r.views - r.organic) : null), er: r.views && r.eng != null ? r.eng / r.views : null,
         views_chg: p ? chg(r.views, p.views) : null, total_chg: p && r.total != null && p.total != null ? r.total - p.total : null, avg_chg: p ? chg(r.avg, p.avg) : null };
     });
   })();
   const c = months[months.length - 1], p = months[months.length - 2];
   const latest = c ? { month: c.month, prev: p ? p.month : null, views: c.views, views_chg: c.views_chg, total: c.total, total_chg: c.total_chg, avg: c.avg_view, avg_chg: c.avg_chg, contacts: c.contacts, response: c.response,
     response_chg: p && c.response != null && p.response != null ? (c.response - p.response) * 100 : null, avg_month_views: months.reduce((a, r) => a + r.views, 0) / months.length } : {};
-  const adsViews = ads.reduce((a, r) => a + (r.views || 0), 0), adsSpend = ads.reduce((a, r) => a + (r.spend || 0), 0);
-  const org11 = ads.length ? Math.max(0, t11.views - adsViews) : t11.views;
-  const split = { org: org11, ads: ads.length ? adsViews : null, share: ads.length && t11.views ? adsViews / t11.views : null, spend: ads.length ? adsSpend : null,
-    org10: report.org, ads10: report.ads, orgchg: report.org ? org11 / report.org - 1 : null };
+  const cpvOf = (r) => r && r.spend && r.ads_views ? r.spend / r.ads_views : null;
+  const split = c ? { org: c.organic, ads: c.ads_views, share: c.views && c.ads_views != null ? c.ads_views / c.views : null, spend: c.spend,
+    org10: p ? p.organic : null, ads10: p ? p.ads_views : null, orgchg: p && p.organic && c.organic != null ? c.organic / p.organic - 1 : null,
+    cpv: cpvOf(c), cpv10: cpvOf(p), cpvchg: cpvOf(c) && cpvOf(p) ? cpvOf(c) / cpvOf(p) - 1 : null } : {};
+  const curRank = c && c.m === 12 ? t12rank : t11rank;
   const badEr = new Set(months.filter((r) => r.er != null && r.er < 0.001).map((r) => r.month));
 
   // ---- text ----
@@ -275,18 +298,19 @@
   const T = {
     month: latest.month, prev: latest.prev, views: latest.views == null ? null : fmt.format(latest.views), total: latest.total == null ? null : fmt.format(latest.total),
     avg: latest.avg == null ? null : fmt.format(latest.avg), resp: latest.response == null ? null : pct1.format(latest.response), contacts: latest.contacts == null ? null : fmt.format(latest.contacts),
-    s_org: fmt.format(split.org), s_org10: split.org10 == null ? null : fmt.format(split.org10), s_ads: split.ads == null ? null : fmt.format(split.ads),
+    s_org: split.org == null ? null : fmt.format(split.org), s_org10: split.org10 == null ? null : fmt.format(split.org10), s_ads: split.ads == null ? null : fmt.format(split.ads),
     s_share: split.share == null ? null : pct1.format(split.share), s_spend: split.spend == null ? null : fmt.format(split.spend) + ' đ', s_ads10: split.ads10 == null ? null : fmt.format(split.ads10),
-    n_top: t11rank.length ? t11rank[0].name : null,
+    n_top: curRank.length ? curRank[0].name : null, n_topv: curRank.length ? fmt.format(curRank[0].views) : null,
+    s_cpv: split.cpv == null ? null : dec1.format(split.cpv) + ' đ', s_cpv10: split.cpv10 == null ? null : dec1.format(split.cpv10) + ' đ',
   };
   const C = { // [value, formatter, colored]
     vchg: [latest.views_chg, (v) => pct1.format(v), false], achg: [latest.avg_chg, (v) => pct1.format(v), false],
     vchg_c: [latest.views_chg, (v) => pct1.format(v), true], achg_c: [latest.avg_chg, (v) => pct1.format(v), true],
-    tchg: [latest.total_chg, (v) => fmt.format(v), false], rchg: [latest.response_chg, (v) => dec1.format(v), true], s_orgchg: [split.orgchg, (v) => pct1.format(v), true],
+    tchg: [latest.total_chg, (v) => fmt.format(v), false], rchg: [latest.response_chg, (v) => dec1.format(v), true], s_orgchg: [split.orgchg, (v) => pct1.format(v), true], s_cpvchg: [split.cpvchg, (v) => pct1.format(v), true, true],
   };
   document.querySelectorAll('[data-t]').forEach((el) => {
     const k = el.dataset.t;
-    if (k in C) { const [v, f, col] = C[k]; el.textContent = sgn(v, f); if (col && v) el.style.color = v > 0 ? 'var(--ok)' : 'var(--bad)'; }
+    if (k in C) { const [v, f, col, inv] = C[k]; el.textContent = sgn(v, f); if (col && v) el.style.color = (inv ? v < 0 : v > 0) ? 'var(--ok)' : 'var(--bad)'; }
     else el.textContent = T[k] == null || T[k] === '' ? '—' : T[k];
   });
   document.getElementById('note10').textContent = report.note.length ? report.note.join('\n') : '—';
@@ -376,6 +400,17 @@
     const url = String(r.link || '').split('?')[0];
     if (/^https:\/\/(www\.|vt\.|vm\.)?tiktok\.com\//.test(url)) { const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Mở video'; lk.append(a); } else lk.textContent = '—';
     tr.append(td(r.name), td(n(r.views), 'n'), td(n(r.eng), 'n'), td(r.caption || '—', 'cap'), lk);
+    return tr;
+  }));
+
+  const norm = (s) => String(s || '').normalize('NFKD').replace(/\p{M}/gu, '').replace(/[đĐ]/g, 'd').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const adOf = (name) => { const a = norm(name); return ads12.find((x) => { const b = norm(x.name); return b.length >= 3 && (a === b || a.startsWith(b) || b.startsWith(a)); }); };
+  const tb12 = document.getElementById('tb_videos12');
+  if (tb12) tb12.replaceChildren(...t12rank.map((r) => {
+    const tr = document.createElement('tr'); const lk = document.createElement('td'); const ad = adOf(r.name);
+    const url = String(r.link || '').split('?')[0];
+    if (/^https:\/\/(www\.|vt\.|vm\.)?tiktok\.com\//.test(url)) { const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Mở video'; lk.append(a); } else lk.textContent = '—';
+    tr.append(td(r.name), td(n(r.views), 'n'), td(n(r.eng), 'n'), td(ad ? n(ad.views) : 'chưa chạy', 'n'), td(ad ? n(ad.spend) : '—', 'n'), td(ad && ad.views ? dec1.format(ad.spend / ad.views) : '—', 'n'), lk);
     return tr;
   }));
 
